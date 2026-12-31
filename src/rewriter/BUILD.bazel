@@ -91,12 +91,11 @@ mozc_cc_library(
     ],
     alwayslink = 1,
 )
-    
-    mozc_cc_library(
+
+mozc_cc_library(
     name = "collocation_rewriter",
     srcs = [
-
-        "collocation_rewriter.cc"],
+        "collocation_rewriter.cc",
     ],
     hdrs = ["collocation_rewriter.h"],
     deps = [
