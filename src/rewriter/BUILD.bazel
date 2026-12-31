@@ -73,9 +73,30 @@ mozc_cc_test(
 )
 
 mozc_cc_library(
+    name = "ai_pipe_client",
+    srcs = ["ai_pipe_client.cc"],
+    hdrs = ["ai_pipe_client.h"],
+    visibility = ["//rewriter:__pkg__"],
+)
+
+mozc_cc_library(
+    name = "ai_rewriter",
+    srcs = ["ai_rewriter.cc"],
+    hdrs = ["ai_rewriter.h"],
+    deps = [
+        ":ai_pipe_client",
+        ":rewriter_interface",
+        "//converter:segments",
+        "//request:conversion_request",
+    ],
+    alwayslink = 1,
+)
+    
+    mozc_cc_library(
     name = "collocation_rewriter",
     srcs = [
-        "collocation_rewriter.cc",
+
+        "collocation_rewriter.cc"],
     ],
     hdrs = ["collocation_rewriter.h"],
     deps = [
@@ -1509,7 +1530,8 @@ mozc_cc_test(
     size = "small",
     srcs = ["a11y_description_rewriter_test.cc"],
     deps = [
-        ":a11y_description_rewriter",
+        ":a11y_description_rewriter",        
+        ":ai_rewriter",
         ":rewriter_interface",
         "//converter:segments",
         "//data_manager/testing:test_data_manager",
@@ -1531,7 +1553,8 @@ mozc_cc_library(
         "//engine:__pkg__",
     ],
     deps = [
-        ":a11y_description_rewriter",
+        ":a11y_description_rewriter",        
+        ":ai_rewriter",
         ":calculator_rewriter",
         ":collocation_rewriter",
         ":command_rewriter",
