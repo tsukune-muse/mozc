@@ -28,6 +28,7 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "rewriter/rewriter.h"
+#include "rewriter/ai_rewriter.h"
 
 #include <memory>
 
@@ -163,7 +164,11 @@ Rewriter::Rewriter(const engine::Modules& modules) {
       data_manager.GetEmojiRewriterData()));
   AddRewriter(std::make_unique<RemoveRedundantCandidateRewriter>());
   AddRewriter(make_unique_from_tuples<A11yDescriptionRewriter>(
-      data_manager.GetA11yDescriptionRewriterData()));
+
+            data_manager.GetA11yDescriptionRewriterData()));
+            // Phase 1: AI rewriter is always the last in the MergerRewriter chain so
+          // it sees the final candidate order produced by all built-in rewriters.
+          AddRewriter(std::make_unique<AiRewriter>());
 }
 
 }  // namespace mozc
