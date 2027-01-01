@@ -19,7 +19,7 @@ jobs:
           git clone --depth 1 --branch b13852 https://github.com/ggml-org/llama.cpp.git helper/third_party/llama.cpp
 
       - name: Install CUDA 12.8
-        uses: Jimver/cuda-toolkit@v0.2.21
+        uses: Jimver/cuda-toolkit@v0.2.36
         with:
           cuda: "13.0.0"
           method: "network"
