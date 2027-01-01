@@ -21,7 +21,7 @@ jobs:
       - name: Install CUDA 12.8
         uses: Jimver/cuda-toolkit@v0.2.36
         with:
-          cuda: "13.0.0"
+          cuda: "13.1.0"
           method: "network"
           sub-packages: '["nvcc", "crt", "thrust", "cudart", "cublas", "cublas_dev", "visual_studio_integration"]'
 
