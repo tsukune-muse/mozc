@@ -25,23 +25,35 @@ jobs:
           method: "network"
           sub-packages: '["nvcc", "cudart", "cublas", "cublas_dev", "visual_studio_integration"]'
 
+      - name: Set up MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Locate Ninja (VS bundled)
+        shell: pwsh
+        run: |
+          $ninja = Get-ChildItem "C:\Program Files\Microsoft Visual Studio" -Recurse -Filter ninja.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $ninja) { throw "ninja.exe not found" }
+          $ninja.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Append
+
       - name: Configure (CUDA, Blackwell arch 120)
         working-directory: helper
         run: >
-          cmake -S . -B build
+          cmake -S . -B build -G Ninja
           -DGGML_CUDA=ON
           -DCMAKE_CUDA_ARCHITECTURES=120
           -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
         working-directory: helper
-        run: cmake --build build --config Release -j 2
+        run: cmake --build build -j 2
 
       - name: Collect artifact
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item helper/build/Release/mozc-ai-helper.exe dist/
+          Copy-Item helper/build/mozc-ai-helper.exe dist/
           Get-ChildItem helper/build -Recurse -Filter "*.dll" |
             Copy-Item -Destination dist/
           Get-ChildItem dist/
