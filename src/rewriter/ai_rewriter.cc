@@ -71,7 +71,7 @@ void AiRewriter::Finish(const ConversionRequest& /*request*/,
   // before persisting; raw strings never reach disk -- plan fix point 5).
   for (const Segment& seg : segments.conversion_segments()) {
     if (seg.candidates_size() == 0) continue;
-    const Candidate& chosen = seg.candidate(0);
+    const converter::Candidate& chosen = seg.candidate(0);
     std::string json = "{\"type\":\"finish\",\"key\":\"" +
                        ai_daemon::JsonEscape(chosen.key) +
                        "\",\"value\":\"" +
