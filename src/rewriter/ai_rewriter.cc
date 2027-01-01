@@ -31,14 +31,14 @@ bool AiRewriter::Rewrite(const ConversionRequest& /*request*/,
   if (segments == nullptr) return false;
   const std::string context = BuildContext(*segments);
   bool updated = false;
-  for (Segment* segment : segments->conversion_segments()) {
+  for (Segment& segment : segments->conversion_segments()) {
     const size_t n =
-        std::min(segment->candidates_size(), ai_daemon::kMaxCandidates);
+        std::min(segment.candidates_size(), ai_daemon::kMaxCandidates);
     if (n < 2) continue;
     std::vector<std::string> candidates;
     candidates.reserve(n);
     for (size_t i = 0; i < n; ++i) {
-      candidates.push_back(segment->candidate(i).value);
+      candidates.push_back(segment.candidate(i).value);
     }
     std::vector<int> order;
     if (client_->Score(context, candidates, &order) !=
@@ -54,7 +54,7 @@ bool AiRewriter::Rewrite(const ConversionRequest& /*request*/,
       size_t from = pos + 1;
       while (from < n && current[from] != order[pos]) ++from;
       if (from >= n) break;  // Should not happen (validated permutation).
-      segment->move_candidate(static_cast<int>(from), static_cast<int>(pos));
+      segment.move_candidate(static_cast<int>(from), static_cast<int>(pos));
       const int v = current[from];
       current.erase(current.begin() + from);
       current.insert(current.begin() + pos, v);
